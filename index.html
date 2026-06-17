@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Dent SM | Clínica Dental Lo Espejo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sky-50:  #F0F9FF;
+      --sky-100: #E0F2FE;
+      --sky-200: #BAE6FD;
+      --sky-300: #7DD3FC;
+      --sky-400: #38BDF8;
+      --sky-500: #0EA5E9;
+      --sky-600: #0284C7;
+      --sky-700: #0369A1;
+      --sky-800: #075985;
+      --sky-900: #0C4A6E;
+      --slate-50:  #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0F172A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-800);
+      background: transparent;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ==============================
+       ANIMATED BACKGROUND CANVAS
+    ============================== */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ==============================
+       NAVIGATION
+    ============================== */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(186, 230, 253, 0.5);
+      transition: box-shadow 0.3s ease;
+    }
+    nav.scrolled {
+      box-shadow: 0 4px 24px rgba(2, 132, 199, 0.12);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--sky-400), var(--sky-700));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-icon svg { width: 22px; height: 22px; color: #fff; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-name  { font-size: 1rem; font-weight: 700; color: var(--sky-700); letter-spacing: -0.01em; }
+    .logo-sub   { font-size: 0.68rem; font-weight: 400; color: var(--slate-500); letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--slate-600);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sky-600); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sky-600);
+      color: #fff !important;
+      padding: 0.55rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 12px rgba(2, 132, 199, 0.3);
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--sky-700); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(2,132,199,0.4); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--slate-700);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--sky-100);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 1rem 2rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--slate-700);
+      text-decoration: none;
+      border-bottom: 1px solid var(--slate-100);
+      transition: background 0.15s, color 0.15s;
+    }
+    .mobile-menu a:hover { background: var(--sky-50); color: var(--sky-600); }
+    .mobile-menu a:last-child { color: var(--sky-600); font-weight: 600; }
+
+    /* ==============================
+       HERO CAROUSEL
+    ============================== */
+    #inicio {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      padding: 0;
+    }
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .carousel-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(7, 89, 133, 0.75) 0%,
+        rgba(12, 74, 110, 0.55) 45%,
+        rgba(0, 0, 0, 0.25) 100%
+      );
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      padding-top: 88px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.25rem;
+      max-width: 860px;
+    }
+    .hero-title .accent { color: var(--sky-200); }
+    .hero-title .light {
+      font-weight: 300;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.75em;
+      display: block;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.82);
+      max-width: 540px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sky-500);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(14,165,233,0.4);
+    }
+    .btn-hero-primary:hover { background: var(--sky-600); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(14,165,233,0.45); }
+
+    .btn-hero-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.45);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-hero-ghost:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.4);
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      padding: 0;
+    }
+    .dot.active { background: #fff; width: 28px; }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      font-size: 1.1rem;
+      z-index: 10;
+    }
+    .carousel-btn:hover { background: rgba(255,255,255,0.25); }
+    .carousel-btn.prev { left: 1.5rem; }
+    .carousel-btn.next { right: 1.5rem; }
+
+    /* ==============================
+       SHARED UTILITIES
+    ============================== */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1280px; margin: 0 auto; }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sky-600);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--slate-500);
+      line-height: 1.75;
+      max-width: 580px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+    .d5 { transition-delay: 0.5s; }
+    .d6 { transition-delay: 0.6s; }
+
+    /* ==============================
+       NOSOTROS
+    ============================== */
+    #nosotros { background: rgba(240,249,255,0.72); }
+
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--sky-100);
+      border-radius: 16px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 12px rgba(2,132,199,0.06);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .stat-card:hover { box-shadow: 0 8px 24px rgba(2,132,199,0.12); transform: translateY(-3px); }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--sky-700); letter-spacing: -0.04em; line-height: 1; }
+    .stat-lbl { font-size: 0.78rem; color: var(--slate-500); font-weight: 500; margin-top: 0.35rem; }
+
+    .nosotros-visual {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      box-shadow: 0 24px 64px rgba(2,132,199,0.2);
+    }
+    .nosotros-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .nosotros-float {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .nosotros-float p:first-child { font-size: 1.1rem; font-weight: 800; color: var(--sky-700); }
+    .nosotros-float p:last-child  { font-size: 0.72rem; color: var(--slate-500); font-weight: 500; margin-top: 2px; }
+
+    /* ==============================
+       SERVICIOS
+    ============================== */
+    #servicios { background: rgba(255,255,255,0.88); }
+
+    .section-header-center {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 3.5rem;
+    }
+    .section-header-center .section-eyebrow { justify-content: center; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .svc-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--sky-100);
+      border-radius: 20px;
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    }
+    .svc-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(2,132,199,0.18);
+      border-color: var(--sky-300);
+    }
+    .svc-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+    }
+    .svc-img-placeholder {
+      width: 100%;
+      height: 175px;
+      background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-200) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svc-body {
+      padding: 1.4rem 1.6rem 1.7rem;
+    }
+    .svc-icon {
+      width: 46px; height: 46px;
+      background: linear-gradient(135deg, var(--sky-500), var(--sky-800));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svc-icon svg { width: 24px; height: 24px; color: #fff; }
+    .svc-title { font-size: 1rem; font-weight: 700; color: var(--slate-900); margin-bottom: 0.4rem; margin-top: 0.9rem; }
+    .svc-desc  { font-size: 0.845rem; color: var(--slate-500); line-height: 1.65; }
+
+    /* ==============================
+       GALERÍA / RESULTADOS
+    ============================== */
+    #resultados { background: rgba(240,249,255,0.72); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .gallery-card {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      background: var(--slate-100);
+    }
+    .gallery-card:hover { transform: translateY(-5px) scale(1.02); box-shadow: 0 16px 40px rgba(2,132,199,0.2); }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ==============================
+       RESEÑAS
+    ============================== */
+    #resenas { background: rgba(255,255,255,0.88); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+    }
+    .review-card {
+      background: var(--sky-50);
+      border: 1px solid var(--sky-100);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+    }
+    .review-quote {
+      position: absolute;
+      top: 1.25rem; right: 1.5rem;
+      font-size: 3.5rem;
+      color: var(--sky-200);
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+    .stars { color: #F59E0B; font-size: 1rem; letter-spacing: 1px; margin-bottom: 1rem; }
+    .review-text {
+      font-size: 0.875rem;
+      color: var(--slate-600);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .review-author { display: flex; align-items: center; gap: 0.75rem; }
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky-400), var(--sky-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .review-name { font-size: 0.875rem; font-weight: 600; color: var(--slate-800); }
+    .review-via  { font-size: 0.72rem; color: var(--slate-400); margin-top: 1px; }
+
+    .reviews-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .reviews-cta a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sky-600);
+      color: #fff;
+      padding: 0.8rem 2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .reviews-cta a:hover { background: var(--sky-700); transform: translateY(-2px); }
+
+    /* ==============================
+       CONTACTO
+    ============================== */
+    #contacto { background: rgba(240,249,255,0.72); }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3.5rem;
+    }
+
+    .form-wrap { display: flex; flex-direction: column; gap: 0; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-label {
+      display: block;
+      font-size: 0.775rem;
+      font-weight: 600;
+      color: var(--slate-700);
+      margin-bottom: 0.45rem;
+      letter-spacing: 0.02em;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.72rem 1rem;
+      border: 1.5px solid var(--sky-200);
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      color: var(--slate-800);
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--sky-500);
+      box-shadow: 0 0 0 3px rgba(14,165,233,0.12);
+    }
+    .form-control::placeholder { color: var(--slate-400); }
+    textarea.form-control { resize: vertical; min-height: 110px; }
+    select.form-control { cursor: pointer; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--sky-600);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 0.4rem;
+    }
+    .btn-submit:hover { background: var(--sky-700); transform: translateY(-1px); }
+
+    .contact-info-list {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .ci-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+    .ci-icon {
+      width: 38px; height: 38px;
+      background: var(--sky-100);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ci-icon svg { width: 17px; height: 17px; color: var(--sky-600); }
+    .ci-label { font-size: 0.72rem; color: var(--slate-400); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ci-val   { font-size: 0.875rem; color: var(--slate-700); font-weight: 500; margin-top: 2px; line-height: 1.5; }
+
+    .map-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 480px;
+      box-shadow: 0 12px 40px rgba(2,132,199,0.15);
+      position: relative;
+    }
+    .map-wrapper iframe {
+      width: 100%; height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ==============================
+       FOOTER
+    ============================== */
+    footer {
+      background: var(--sky-900);
+      padding: 3.5rem 2rem 2rem;
+    }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand .logo-name { color: #fff; }
+    .footer-brand .logo-sub  { color: rgba(255,255,255,0.5); }
+    .footer-tagline {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 1rem;
+      line-height: 1.65;
+      max-width: 240px;
+    }
+    .footer-social { display: flex; gap: 0.65rem; margin-top: 1.25rem; }
+    .social-pill {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .social-pill:hover { background: rgba(255,255,255,0.18); }
+    .social-pill svg { width: 15px; height: 15px; color: #fff; }
+
+    .footer-col h4 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: var(--sky-300); }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ==============================
+       RESPONSIVE
+    ============================== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; padding: 10px; margin-right: -4px; }
+
+      section { padding: 4rem 1.25rem; }
+
+      /* iOS Safari 100vh fix — svh = small viewport height (toolbar visible) */
+      #inicio { height: 100svh; }
+
+      .hero-badge { font-size: 0.62rem; letter-spacing: 0.06em; }
+
+      .nosotros-grid    { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nosotros-visual  { aspect-ratio: 16/9; }
+
+      /* Service cards en 2 columnas: reducir padding y texto para que quepan */
+      .services-grid    { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .svc-body         { padding: 1rem 1.1rem 1.2rem; }
+      .svc-title        { font-size: 0.88rem; margin-top: 0.6rem; }
+      .svc-desc         { font-size: 0.78rem; }
+
+      .gallery-grid     { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid     { grid-template-columns: 1fr; }
+      .contacto-grid    { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row         { grid-template-columns: 1fr; }
+      .map-wrapper      { min-height: 320px; }
+      .footer-top       { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .footer-bottom    { flex-direction: column; text-align: center; gap: 0.4rem; }
+      .carousel-btn     { display: none; }
+
+      /* Dots más grandes para touch */
+      .carousel-dots    { gap: 10px; }
+      .dot              { width: 10px; height: 10px; }
+      .dot.active       { width: 32px; }
+    }
+
+    @media (max-width: 480px) {
+      section        { padding: 3.5rem 1rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .svc-body      { padding: 1.2rem 1.4rem 1.4rem; }
+      .svc-title     { font-size: 0.95rem; margin-top: 0.8rem; }
+      .svc-desc      { font-size: 0.82rem; }
+      .footer-top    { grid-template-columns: 1fr; }
+      .hero-title    { font-size: 2.4rem; }
+      .map-wrapper   { min-height: 260px; }
+    }
+
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid  { grid-template-columns: repeat(2, 1fr); }
+      .nosotros-grid { gap: 3rem; }
+      .footer-top    { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ===== NAV ===== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C9.5 2 7 3.8 7 7.5c0 2.2.7 4 1.4 5.8.5 1.4 1 2.9 1.4 4.4.3 1.1.8 2.3 2.2 2.3s1.9-1.2 2.2-2.3c.4-1.5.9-3 1.4-4.4.7-1.8 1.4-3.6 1.4-5.8C17 3.8 14.5 2 12 2z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">Clinical Dent SM</span>
+          <span class="logo-sub">Clínica Dental Lo Espejo</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#resultados">Resultados</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li>
+          <a href="#contacto" class="nav-cta">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Reservar Cita
+          </a>
+        </li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#nosotros"   onclick="closeMenu()">Nosotros</a>
+      <a href="#servicios"  onclick="closeMenu()">Servicios</a>
+      <a href="#resultados" onclick="closeMenu()">Resultados</a>
+      <a href="#resenas"    onclick="closeMenu()">Reseñas</a>
+      <a href="#contacto"   onclick="closeMenu()">Reservar Cita</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="inicio">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide">
+        <img src="assets/carousel-1.jpg" alt="Familia con sonrisa saludable" loading="eager">
+        <div class="carousel-overlay"></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="assets/carousel-2.jpg" alt="Mujer sonriendo con dientes perfectos" loading="eager">
+        <div class="carousel-overlay"></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="assets/carousel-3.jpg" alt="Familia feliz con salud dental" loading="lazy">
+        <div class="carousel-overlay"></div>
+      </div>
+      <div class="carousel-slide">
+        <img src="assets/carousel-4.jpg" alt="Sonrisa saludable y confiada" loading="lazy">
+        <div class="carousel-overlay"></div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Clínica Dental Profesional — Lo Espejo, Santiago
+      </div>
+
+      <h1 class="hero-title">
+        <span class="light">Tu salud dental,</span>
+        Nuestra <span class="accent">Pasión.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Profesionales dedicados a solucionar, tratar y prevenir enfermedades dentales. Materiales de calidad, atención personalizada para toda la familia.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#servicios" class="btn-hero-primary">
+          Ver Tratamientos
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#contacto" class="btn-hero-ghost">Agendar Cita</a>
+      </div>
+    </div>
+
+    <button class="carousel-btn prev" onclick="prevSlide()" aria-label="Anterior">&#8592;</button>
+    <button class="carousel-btn next" onclick="nextSlide()" aria-label="Siguiente">&#8594;</button>
+
+    <div class="carousel-dots" id="carouselDots">
+      <button class="dot active" onclick="goToSlide(0)"></button>
+      <button class="dot"        onclick="goToSlide(1)"></button>
+      <button class="dot"        onclick="goToSlide(2)"></button>
+      <button class="dot"        onclick="goToSlide(3)"></button>
+    </div>
+  </section>
+
+  <!-- ===== NOSOTROS ===== -->
+  <section id="nosotros">
+    <div class="container">
+      <div class="nosotros-grid">
+        <div>
+          <div class="section-eyebrow reveal">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            Sobre Nosotros
+          </div>
+          <h2 class="section-title reveal">Tu Salud Dental<br>es Nuestra Prioridad</h2>
+          <p class="section-desc reveal">
+            En Clinical Dent SM somos un equipo de profesionales comprometidos con tu bienestar y el de tu familia. Ofrecemos tratamientos de calidad con materiales de primera y tecnología actualizada, siempre centrados en la excelencia y la satisfacción de cada paciente.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat-card reveal d1">
+              <div class="stat-num">9+</div>
+              <div class="stat-lbl">Especialidades dentales</div>
+            </div>
+            <div class="stat-card reveal d2">
+              <div class="stat-num">100%</div>
+              <div class="stat-lbl">Materiales de calidad</div>
+            </div>
+            <div class="stat-card reveal d3">
+              <div class="stat-num">★★★★★</div>
+              <div class="stat-lbl">Satisfacción pacientes</div>
+            </div>
+            <div class="stat-card reveal d4">
+              <div class="stat-num">Familia</div>
+              <div class="stat-lbl">Tratamientos para todos</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nosotros-visual reveal d2">
+          <img src="assets/carousel-2.jpg" alt="Paciente satisfecha Clinical Dent SM">
+          <div class="nosotros-float">
+            <p>Clinical Dent SM</p>
+            <p>Av. Central 6566 A, Lo Espejo</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICIOS ===== -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-eyebrow reveal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Nuestros Tratamientos
+        </div>
+        <h2 class="section-title reveal">Soluciones Dentales<br>Especializadas</h2>
+        <p class="section-desc reveal" style="margin:0 auto">
+          Ofrecemos una amplia gama de tratamientos odontológicos con profesionales capacitados y los mejores materiales del mercado.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Estética Dental — con foto -->
+        <div class="svc-card reveal">
+          <img class="svc-img" src="assets/service-carillas.jpg" alt="Estética Dental">
+          <div class="svc-body">
+            <div class="svc-title">Estética Dental</div>
+            <div class="svc-desc">Transforma tu sonrisa con tratamientos estéticos personalizados. Carillas de porcelana, diseño de sonrisa y más para una apariencia radiante.</div>
+          </div>
+        </div>
+
+        <!-- Blanqueamiento — con foto -->
+        <div class="svc-card reveal d1">
+          <img class="svc-img" src="assets/service-blanqueamiento.jpg" alt="Blanqueamiento Dental">
+          <div class="svc-body">
+            <div class="svc-title">Blanqueamiento Dental</div>
+            <div class="svc-desc">Recupera el blanco natural de tus dientes con nuestros sistemas de blanqueamiento profesional. Resultados seguros, rápidos y duraderos.</div>
+          </div>
+        </div>
+
+        <!-- Periodoncia — con foto Flow -->
+        <div class="svc-card reveal d2">
+          <img class="svc-img" src="assets/service-periodoncia.jpg" alt="Periodoncia">
+          <div class="svc-body">
+            <div class="svc-title">Periodoncia</div>
+            <div class="svc-desc">Prevención y tratamiento de enfermedades de las encías. Cuidamos la base de tu salud bucal para proteger tus dientes de por vida.</div>
+          </div>
+        </div>
+
+        <!-- Endodoncia — con foto Flow -->
+        <div class="svc-card reveal">
+          <img class="svc-img" src="assets/service-endodoncia.jpg" alt="Endodoncia">
+          <div class="svc-body">
+            <div class="svc-title">Endodoncia</div>
+            <div class="svc-desc">Tratamiento de conductos para eliminar el dolor y salvar tu diente natural. Procedimientos precisos, modernos y sin molestias innecesarias.</div>
+          </div>
+        </div>
+
+        <!-- Odontopediatría — con foto -->
+        <div class="svc-card reveal d1">
+          <img class="svc-img" src="assets/service-pediatria.jpg" alt="Odontopediatría">
+          <div class="svc-body">
+            <div class="svc-title">Odontopediatría</div>
+            <div class="svc-desc">Atención dental especializada para niños. Creamos una experiencia positiva y libre de miedo desde la primera visita, estableciendo buenos hábitos.</div>
+          </div>
+        </div>
+
+        <!-- Ortodoncia — con foto -->
+        <div class="svc-card reveal d2">
+          <img class="svc-img" src="assets/service-ortodoncia.jpg" alt="Ortodoncia">
+          <div class="svc-body">
+            <div class="svc-title">Ortodoncia</div>
+            <div class="svc-desc">Alineación dental para una mordida correcta y una sonrisa perfecta. Brackets tradicionales y alineadores transparentes para todas las edades.</div>
+          </div>
+        </div>
+
+        <!-- Rehabilitación Oral — con foto Flow -->
+        <div class="svc-card reveal">
+          <img class="svc-img" src="assets/service-rehabilitacion.jpg" alt="Rehabilitación Oral">
+          <div class="svc-body">
+            <div class="svc-title">Rehabilitación Oral</div>
+            <div class="svc-desc">Restauramos la función y estética de tu boca con prótesis, coronas y tratamientos de rehabilitación completa. Recupera tu confianza al hablar y comer.</div>
+          </div>
+        </div>
+
+        <!-- Implantología — con foto -->
+        <div class="svc-card reveal d1">
+          <img class="svc-img" src="assets/service-implantes.jpg" alt="Implantología">
+          <div class="svc-body">
+            <div class="svc-title">Implantología</div>
+            <div class="svc-desc">Reemplaza dientes perdidos con implantes de titanio de alta calidad. La solución más duradera, funcional y natural para recuperar tu sonrisa completa.</div>
+          </div>
+        </div>
+
+        <!-- Profilaxis — con foto -->
+        <div class="svc-card reveal d2">
+          <img class="svc-img" src="assets/service-limpieza.jpg" alt="Profilaxis y Limpieza">
+          <div class="svc-body">
+            <div class="svc-title">Profilaxis y Limpieza</div>
+            <div class="svc-desc">Limpieza dental profesional para eliminar sarro y manchas, prevenir enfermedades y mantener tu boca sana. Recomendada cada 6 meses.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULTADOS ===== -->
+  <section id="resultados">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-eyebrow reveal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Nuestros Resultados
+        </div>
+        <h2 class="section-title reveal">Sonrisas que Hablan<br>por Sí Solas</h2>
+        <p class="section-desc reveal" style="margin: 0 auto">
+          Pacientes que confiaron en nuestro equipo y hoy lucen la sonrisa que siempre quisieron.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-card reveal">
+          <img src="assets/resultado-1.png" alt="Resultado blanqueamiento dental">
+        </div>
+        <div class="gallery-card reveal d1">
+          <img src="assets/resultado-2.png" alt="Resultado ortodoncia dental">
+        </div>
+        <div class="gallery-card reveal d2">
+          <img src="assets/resultado-3.png" alt="Resultado estética dental">
+        </div>
+        <div class="gallery-card reveal d3">
+          <img src="assets/resultado-4.png" alt="Resultado implantología">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESEÑAS ===== -->
+  <!-- NOTA: Reemplaza estas reseñas con las reales de Google Reviews de la clínica -->
+  <section id="resenas">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-eyebrow reveal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Testimonios
+        </div>
+        <h2 class="section-title reveal">Lo que Dicen<br>Nuestros Pacientes</h2>
+        <p class="section-desc reveal" style="margin: 0 auto">
+          La confianza de cada paciente es el mayor reconocimiento a nuestro trabajo.
+        </p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card reveal">
+          <span class="review-quote">&ldquo;</span>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Excelente atención desde el primer momento. El equipo es muy profesional y amable, me explicaron todo el tratamiento con detalle. Totalmente recomendado para toda la familia.</p>
+          <div class="review-author">
+            <div class="review-avatar">M</div>
+            <div>
+              <div class="review-name">María González</div>
+              <div class="review-via">Google Reviews</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal d1">
+          <span class="review-quote">&ldquo;</span>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Llevé a mis hijos y fue una experiencia muy positiva. Los doctores son muy pacientes con los niños y el lugar está impecable. Sin duda volvemos para todos los controles.</p>
+          <div class="review-author">
+            <div class="review-avatar">C</div>
+            <div>
+              <div class="review-name">Carlos Ramírez</div>
+              <div class="review-via">Google Reviews</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal d2">
+          <span class="review-quote">&ldquo;</span>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Me realizaron blanqueamiento y ortodoncia y quedé encantada con el resultado. Precios muy accesibles y el trabajo es de excelente calidad. Altamente recomendable.</p>
+          <div class="review-author">
+            <div class="review-avatar">A</div>
+            <div>
+              <div class="review-name">Ana Morales</div>
+              <div class="review-via">Google Reviews</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-cta reveal">
+        <a href="https://www.google.com/maps/search/Clinical+Dent+SM+Lo+Espejo" target="_blank">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Ver todas las reseñas en Google
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header-center">
+        <div class="section-eyebrow reveal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.1a16 16 0 006.1 6.1l1.46-1.46a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Contáctanos
+        </div>
+        <h2 class="section-title reveal">Agenda tu Cita<br>Hoy Mismo</h2>
+        <p class="section-desc reveal" style="margin: 0 auto">
+          Completa el formulario y nos pondremos en contacto contigo a la brevedad.
+        </p>
+      </div>
+
+      <div class="contacto-grid">
+        <div class="form-wrap">
+          <form onsubmit="handleFormSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" placeholder="Tu nombre" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" placeholder="+56 9 xxxx xxxx">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" placeholder="tuemail@ejemplo.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Servicio de interés</label>
+              <select class="form-control">
+                <option value="">Selecciona un tratamiento...</option>
+                <option>Estética Dental</option>
+                <option>Blanqueamiento Dental</option>
+                <option>Periodoncia</option>
+                <option>Endodoncia</option>
+                <option>Odontopediatría</option>
+                <option>Ortodoncia</option>
+                <option>Rehabilitación Oral y Prótesis</option>
+                <option>Implantología</option>
+                <option>Profilaxis y Limpieza</option>
+                <option>Otro / Consulta general</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Mensaje</label>
+              <textarea class="form-control" placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">
+              Enviar Solicitud de Cita →
+            </button>
+          </form>
+
+          <div class="contact-info-list">
+            <div class="ci-item">
+              <div class="ci-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="ci-label">Dirección</div>
+                <div class="ci-val">Av. Central 6566 A, Lo Espejo<br>Santiago, Chile</div>
+              </div>
+            </div>
+            <div class="ci-item">
+              <div class="ci-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </div>
+              <div>
+                <div class="ci-label">Instagram</div>
+                <div class="ci-val">@clinicaldentavcentral</div>
+              </div>
+            </div>
+            <div class="ci-item">
+              <div class="ci-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+              </div>
+              <div>
+                <div class="ci-label">Facebook</div>
+                <div class="ci-val">Clinicaldentsm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-wrapper reveal">
+          <iframe
+            src="https://maps.google.com/maps?q=Av+Central+6566,+Lo+Espejo,+Santiago,+Chile&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación Clinical Dent SM — Av. Central 6566 A, Lo Espejo">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C9.5 2 7 3.8 7 7.5c0 2.2.7 4 1.4 5.8.5 1.4 1 2.9 1.4 4.4.3 1.1.8 2.3 2.2 2.3s1.9-1.2 2.2-2.3c.4-1.5.9-3 1.4-4.4.7-1.8 1.4-3.6 1.4-5.8C17 3.8 14.5 2 12 2z"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-name">Clinical Dent SM</span>
+              <span class="logo-sub">Clínica Dental Lo Espejo</span>
+            </div>
+          </div>
+          <p class="footer-tagline">Cuidando tu salud dental con profesionalismo, calidad y calidez humana desde Lo Espejo.</p>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/Clinicaldentsm/" target="_blank" class="social-pill" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/clinicaldentavcentral/" target="_blank" class="social-pill" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#resultados">Resultados</a></li>
+            <li><a href="#resenas">Reseñas</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tratamientos</h4>
+          <ul>
+            <li><a href="#servicios">Estética Dental</a></li>
+            <li><a href="#servicios">Blanqueamiento</a></li>
+            <li><a href="#servicios">Ortodoncia</a></li>
+            <li><a href="#servicios">Implantología</a></li>
+            <li><a href="#servicios">Odontopediatría</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#contacto">Av. Central 6566 A</a></li>
+            <li><a href="#contacto">Lo Espejo, Santiago</a></li>
+            <li><a href="https://www.facebook.com/Clinicaldentsm/" target="_blank">Facebook</a></li>
+            <li><a href="https://www.instagram.com/clinicaldentavcentral/" target="_blank">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Clinical Dent SM. Todos los derechos reservados.</span>
+        <span>Clínica Dental Lo Espejo, Santiago — Chile</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ---- ANIMATED BACKGROUND (WebGL noise shader — blanco/celeste) ----
+    (function () {
+      const canvas = document.getElementById('bg-canvas');
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (!gl) { canvas.style.display = 'none'; return; }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+
+      const frag = `precision mediump float;
+uniform float T;uniform vec2 R;
+vec3 p3(vec3 x){return x-floor(x*(1./289.))*289.;}
+vec2 p2(vec2 x){return x-floor(x*(1./289.))*289.;}
+vec3 pm(vec3 x){return p3(((x*34.)+1.)*x);}
+float sn(vec2 v){
+  const vec4 C=vec4(.211324865,.366025403,-.577350269,.024390244);
+  vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);
+  vec2 i1=(x0.x>x0.y)?vec2(1.,0.):vec2(0.,1.);
+  vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=p2(i);
+  vec3 pp=pm(pm(i.y+vec3(0.,i1.y,1.))+i.x+vec3(0.,i1.x,1.));
+  vec3 m=max(.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);
+  m=m*m;m=m*m;vec3 xv=2.*fract(pp*C.www)-1.;vec3 h=abs(xv)-.5;
+  vec3 ox=floor(xv+.5);vec3 a0=xv-ox;m*=1.79284291-.85373472*(a0*a0+h*h);
+  vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;
+  return 130.*dot(m,g);
+}
+void main(){
+  vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y,t=T*.028;
+  vec2 ua=vec2(uv.x*asp,uv.y),ctr=vec2(.5*asp,.5),dv=ua-ctr;
+  float dst=length(dv),ang=sin(t*.22)*0.9*exp(-dst*0.8);
+  float sv=sin(ang),cv=cos(ang);
+  vec2 sw=ctr+vec2(cv*dv.x-sv*dv.y,sv*dv.x+cv*dv.y);sw.x/=asp;
+  float n1=sn(sw*1.6+vec2(t*.3,t*.2));
+  float n2=sn(sw*3.2-vec2(t*.22,t*.38))*.5;
+  float n3=sn(sw*5.+vec2(t*.42,t*.1))*.25;
+  float n4=sn(sw*0.9+vec2(t*.1,t*.28))*.25;
+  float f=clamp((n1+n2+n3+n4)*.5+.5,0.,1.);
+  vec3 c0=vec3(.973,.992,1.),c1=vec3(.940,.976,1.),c2=vec3(.878,.949,.992);
+  vec3 c3=vec3(.788,.902,.980),c4=vec3(.670,.843,.960),c5=vec3(.530,.768,.936);
+  vec3 col=mix(c0,c1,smoothstep(0.,.22,f));
+  col=mix(col,c2,smoothstep(.22,.44,f));
+  col=mix(col,c3,smoothstep(.44,.65,f));
+  col=mix(col,c4,smoothstep(.65,.82,f));
+  col=mix(col,c5,smoothstep(.82,1.,f));
+  float vig=1.-smoothstep(.15,1.1,dst*1.4);col=mix(col*0.88,col,vig);
+  float gr=fract(sin(dot(gl_FragCoord.xy+T*400.,vec2(12.9898,78.233)))*43758.5453)-.5;
+  col=clamp(col+gr*.012,0.,1.);gl_FragColor=vec4(col,1.);
+}`;
+
+      function compile(src, type) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src); gl.compileShader(s); return s;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile('attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}', gl.VERTEX_SHADER));
+      gl.attachShader(prog, compile(frag, gl.FRAGMENT_SHADER));
+      gl.linkProgram(prog); gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const pLoc = gl.getAttribLocation(prog, 'p');
+      gl.enableVertexAttribArray(pLoc);
+      gl.vertexAttribPointer(pLoc, 2, gl.FLOAT, false, 0, 0);
+
+      const tLoc = gl.getUniformLocation(prog, 'T');
+      const rLoc = gl.getUniformLocation(prog, 'R');
+      gl.uniform2f(rLoc, canvas.width, canvas.height);
+
+      window.addEventListener('resize', () => {
+        resize();
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(rLoc, canvas.width, canvas.height);
+      });
+
+      const t0 = performance.now() - 80000;
+      let last = 0;
+      (function loop(ts) {
+        requestAnimationFrame(loop);
+        if (ts - last < 50) return;
+        last = ts;
+        gl.uniform1f(tLoc, (ts - t0) / 1000);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      })(0);
+    })();
+
+    // NAV scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Mobile menu
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const ham  = document.getElementById('hamburger');
+      const open = menu.classList.toggle('open');
+      ham.classList.toggle('open', open);
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    }
+
+    // ---- CAROUSEL ----
+    let current = 0;
+    const TOTAL = 4;
+    const track = document.getElementById('carouselTrack');
+    const dots  = document.querySelectorAll('.dot');
+    let autoTimer;
+
+    function updateCarousel(idx) {
+      current = (idx + TOTAL) % TOTAL;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    }
+
+    function nextSlide() { updateCarousel(current + 1); }
+    function prevSlide() { updateCarousel(current - 1); }
+    function goToSlide(i) { updateCarousel(i); resetAuto(); }
+
+    function resetAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(nextSlide, 5000);
+    }
+
+    // Arrow buttons reset timer
+    document.querySelector('.carousel-btn.next').addEventListener('click', () => { nextSlide(); resetAuto(); });
+    document.querySelector('.carousel-btn.prev').addEventListener('click', () => { prevSlide(); resetAuto(); });
+
+    resetAuto();
+
+    // Swipe táctil en el carrusel
+    (function () {
+      let sx = 0, sy = 0;
+      const hero = document.getElementById('inicio');
+      hero.addEventListener('touchstart', e => {
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      hero.addEventListener('touchend', e => {
+        const dx = sx - e.changedTouches[0].clientX;
+        const dy = sy - e.changedTouches[0].clientY;
+        if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 44) {
+          dx > 0 ? nextSlide() : prevSlide();
+          resetAuto();
+        }
+      }, { passive: true });
+    })();
+
+    // Pause on hover
+    track.parentElement.addEventListener('mouseenter', () => clearInterval(autoTimer));
+    track.parentElement.addEventListener('mouseleave', resetAuto);
+
+    // ---- SCROLL REVEAL ----
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // ---- CONTACT FORM ----
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = '✓ Solicitud enviada — te contactaremos pronto';
+      btn.style.background = '#16a34a';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Enviar Solicitud de Cita →';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
